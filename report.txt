@@ -1,0 +1,21 @@
+SALES REPORT
+============
+
+Total Revenue:
+5550
+
+Top Product:
+Phone ($1600)
+
+Sales By Category:
+Electronics: $4350
+Furniture: $1200
+
+Customer Spending:
+Jeremy: $1200
+Alice: $1600
+David: $600
+Sarah: $300
+Tom: $800
+Jake: $750
+Emma: $300
