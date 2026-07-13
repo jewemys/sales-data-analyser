@@ -1,33 +1,51 @@
 def load_sales(filename):
-    sales_list = []
 
-    with open(filename, "r") as file:
-        file.readline() # This is to skip the top csv line that defines the order/structure of our csv data
-        for line in file:
+    try:
+        with open(filename, "r") as file:
+            file.readline() # This is to skip the top csv line that defines the order/structure of our csv data
+            sales_list = [] # Best if we keep the list to be created ONCE the file successfully opens
+            skipped = 0
 
-            sales_info = {
-                "name": None,
-                "product": None,
-                "category": None,
-                "price": None,
-                "quantity": None
-            }
 
-            info = line.strip().split(",")
-            i = 0
-            for key in sales_info.keys():
-                sales_info[key] = info[i]
-                i += 1
+            for line in file:
+                try:
+                    sales_info = {
+                        "name": None,
+                        "product": None,
+                        "category": None,
+                        "price": None,
+                        "quantity": None
+                    }
 
-            sales_info["price"] = int(sales_info["price"])
-            sales_info["quantity"] = int(sales_info["quantity"])
+                    info = line.strip().split(",")
+                    i = 0
+                    for key in sales_info.keys():
+                        sales_info[key] = info[i]
+                        i += 1
+
+                    sales_info["price"] = int(sales_info["price"])
+                    sales_info["quantity"] = int(sales_info["quantity"])
             
-            sales_list.append(sales_info)
+                    sales_list.append(sales_info)
+
+                except ValueError as e:
+                    print(f"Skipped row: {line.strip()}")
+                    print(f"{e}\n")
+                    skipped += 1
+
+    except FileNotFoundError:
+        return f"File not found: {filename}"
+    
+    print(f"Loaded {len(sales_list)} records.")
+    print(f"Skipped {skipped} records.")
 
     return sales_list
 
 
 def calculate_total_sales(sales):
+    if not sales:
+        return 0
+
     total_revenue = 0
 
     for item in sales:
@@ -37,6 +55,9 @@ def calculate_total_sales(sales):
 
 
 def top_product(sales):
+    if not sales:
+        return None
+
     top_item = None
 
     for item in sales:
@@ -61,6 +82,9 @@ def top_product(sales):
 
 
 def sales_by_category(sales):
+    if not sales:
+        return None
+
     categories = {}
 
     for item in sales:
@@ -74,6 +98,9 @@ def sales_by_category(sales):
 
 
 def cusotmer_spending(sales):
+    if not sales:
+        return None
+    
     customers = {}
 
     for item in sales:
@@ -86,6 +113,8 @@ def cusotmer_spending(sales):
 
 
 def generate_report(sales):
+    if not sales:
+        return "No data provided."
 
     total_revenue = calculate_total_sales(sales)
     top_item = top_product(sales)
